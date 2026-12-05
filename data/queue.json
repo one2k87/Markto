@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04T11:04:06+09:00",
+ "built_at": "2026-12-05T18:12:49+09:00",
  "items": [
   {
    "id": 21,
@@ -481,18 +481,6 @@
    ]
   },
   {
-   "id": 970,
-   "site": "pickdam",
-   "title": "무전원 비데 vs 방문설치 렌탈, 유지비 따지기 전에 수압부터 확인해야 하는 이유",
-   "url": "https://pickdam.com/manual-bidet-vs-installed-bidet-cost/",
-   "excerpt": "전기 없이 쓰는 비데 유지비와 방문설치 비용, 2026년 기준 0원부터 10만 원대까지 실제 유지비 차이를 확인하세요.",
-   "date": "2026-11-25T13:37:42",
-   "categories": [
-    15,
-    2
-   ]
-  },
-  {
    "id": 982,
    "site": "pickdam",
    "title": "3만 원으로 해결하는 무선물걸레청소기 배터리 수명, 교체 비용과 새 제품 고르는 기준",
@@ -523,6 +511,18 @@
    "url": "https://pickdam.com/auto-dispenser-cleaning-battery/",
    "excerpt": "자동 디스펜서 손세정기 건전지 교체 주기는 보통 3~6개월이며, 내부 물때 청소는 1~2개월마다 따뜻한 물로 세척해야 고장을 막을 수 있습니다.",
    "date": "2026-12-03T02:05:08",
+   "categories": [
+    19,
+    2
+   ]
+  },
+  {
+   "id": 1005,
+   "site": "pickdam",
+   "title": "주방 서랍 속 굴러다니는 계량스푼, 일반형 링 세트 대신 15mm 납작한 3-in-1 접이식으로 바꿔야 하는 이유",
+   "url": "https://pickdam.com/foldable-measuring-spoon-3in1/",
+   "excerpt": "베이킹할 때 부피를 줄이고 서랍 수납 공간을 아끼려면 일반형보다 접이식 계량스푼 평면형 3-in-1 제품이 훨씬 유리합니다. 2026년 기준 3가지 유형별 차이를 비교합니다.",
+   "date": "2026-12-04T19:52:23",
    "categories": [
     19,
     2
@@ -683,12 +683,23 @@
    ]
   },
   {
-   "id": 3514,
+   "id": 2714,
    "site": "wontheland",
-   "title": "갤럭시 잠금화면 시계 크기 조절, S24 설정 3단계로 키우는 법",
-   "url": "https://wontheland.com/galaxy-s24-lockscreen-clock-size-setting/",
-   "excerpt": "갤럭시 s24 잠금 화면 설정 시계와 위젯 글자 크기 키우는 방법 3단계를 One UI 6.1 기준으로 정리했습니다. 자녀에게 묻지 않고 혼자서 3분 만에 글씨를 키우는 순서와 주의사항을 확인하세요.",
-   "date": "2026-11-11T10:30:19",
+   "title": "정부24 회원가입, 주민센터 안 가고 차근차근 따라 하기",
+   "url": "https://wontheland.com/government24-senior-signup-guide/",
+   "excerpt": "2026년 10월 기준, 주민센터 방문 없이 집에서 정부24를 이용하고 싶다면? 시니어 분들을 위한 정부24 회원가입부터 본인인증까지, 안전하고 쉬운 단계별 가이드를 알려드립니다.",
+   "date": "2026-10-07T13:14:22",
+   "categories": [
+    2004
+   ]
+  },
+  {
+   "id": 2725,
+   "site": "wontheland",
+   "title": "안 쓰는 앱 숨기거나 삭제하는 가장 쉬운 방법",
+   "url": "https://wontheland.com/2026-november-senior-smartphone-app-management/",
+   "excerpt": "2026년 11월 시니어 스마트폰을 위한 앱 정리 가이드. 화면을 복잡하게 만드는 오래된 앱을 숨기거나 삭제하는 가장 쉬운 방법을 단계별로 알려드립니다. 불필요한 앱으로 인한 걱정을 덜고 스마트폰을 쾌적하게 사용하는 노하우를 확인하세요.",
+   "date": "2026-10-08T13:49:03",
    "categories": [
     2002
    ]
@@ -812,6 +823,17 @@
    "date": "2026-12-04T06:14:25",
    "categories": [
     2006
+   ]
+  },
+  {
+   "id": 3818,
+   "site": "wontheland",
+   "title": "아이폰 소리 갑자기 커짐, 3분 만에 해결하는 주시 인지 차단법",
+   "url": "https://wontheland.com/iphone-sound-suddenly-changes-attention-aware/",
+   "excerpt": "아이폰 소리 갑자기 커짐 현상으로 고장 난 줄 알고 서비스센터를 찾으시나요? 아이폰 15 주시 인지 기능 해제 방법과 설정 절차를 큰 글씨로 3분 만에 해결하도록 정리했습니다.",
+   "date": "2026-12-05T12:08:13",
+   "categories": [
+    2002
    ]
   }
  ]
