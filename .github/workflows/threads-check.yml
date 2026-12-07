@@ -29,6 +29,10 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_PAID: ${{ secrets.LLM_API_KEY_PAID }}
+          # 입력값은 env 로 받아 정수만 통과시킨다(12/04 코드리뷰 P0 #4).
+          POST_COUNT: ${{ github.event.inputs.post_count }}
         run: |
+          COUNT="${POST_COUNT:-}"
+          case "$COUNT" in ''|*[!0-9]*) COUNT="" ;; esac
           python collect.py
-          python threads.py ${{ github.event.inputs.post_count }}
+          python threads.py $COUNT

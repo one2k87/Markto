@@ -53,7 +53,13 @@ jobs:
           PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
           PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
           PINTEREST_BOARD_ID_PICKDAM: ${{ secrets.PINTEREST_BOARD_ID_PICKDAM }}
-        run: python make_pin.py ${{ github.event.inputs.count }}
+          # 입력값을 run 쉘에 직접 보간하면 명령 인젝션이 된다 — env 로 받아 정수만 통과시킨다
+          # (12/04 코드리뷰 P0 #4).
+          PIN_COUNT: ${{ github.event.inputs.count }}
+        run: |
+          COUNT="${PIN_COUNT:-}"
+          case "$COUNT" in ''|*[!0-9]*) COUNT="" ;; esac
+          python make_pin.py $COUNT
 
       # 핀 제작과 독립적으로 돈다 — 핀을 못 만든 날도 색인 통보는 나가야 한다.
       # 실패해도 워크플로를 세우지 않는다(색인 통보는 부가 기능, 핀 기록 커밋이 더 중요하다).
@@ -79,7 +85,9 @@ jobs:
         continue-on-error: true
         env:
           THREADS_TOKEN: "${{ secrets.THREADS_TOKEN }}"
-          TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"
+          # TELEGRAM_BOT_TOKEN 은 존재하지 않는 시크릿 이름이었다 — 빈 값이 들어가
+          # 이 단계의 텔레그램 알림이 **조용히** 안 나갔다(12/04 코드리뷰 P0 #5).
+          TELEGRAM_TOKEN: "${{ secrets.TELEGRAM_TOKEN }}"
           TELEGRAM_CHAT_ID: "${{ secrets.TELEGRAM_CHAT_ID }}"
         run: python product_post.py
 
@@ -88,15 +96,28 @@ jobs:
         continue-on-error: true
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          # 경고를 보내려면 이 단계도 텔레그램 자격이 있어야 한다(12/04 P0 #3).
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # 시크릿을 run 쉘에 직접 보간하지 않는다(12/04 P0 #4).
+          SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
         run: |
-          python threads.py --rotate "$RUNNER_TEMP/threads_token"
-          if [ -s "$RUNNER_TEMP/threads_token" ] && [ -n "${{ secrets.SECRETS_PAT }}" ]; then
-            GH_TOKEN="${{ secrets.SECRETS_PAT }}" \
-              gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" \
-              < "$RUNNER_TEMP/threads_token"
-            echo "THREADS_TOKEN 갱신값을 시크릿에 되돌려 썼습니다"
+          # PAT 가 없으면 되돌려쓰기를 할 수 없다. 그때 --rotate <경로> 를 주면
+          # threads.py 가 파일만 쓰고 만료 경고에 도달하지 못한 채 끝나고, 그 파일은
+          # 아래에서 지워진다 — **새 토큰이 버려지고 경고도 없이 60일 뒤 멈춘다.**
+          # 그래서 PAT 가 없으면 경로 없이 불러 경고만 하게 한다(12/04 P0 #3).
+          if [ -n "$SECRETS_PAT" ]; then
+            python threads.py --rotate "$RUNNER_TEMP/threads_token"
+            if [ -s "$RUNNER_TEMP/threads_token" ]; then
+              GH_TOKEN="$SECRETS_PAT" \
+                gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" \
+                < "$RUNNER_TEMP/threads_token"
+              echo "THREADS_TOKEN 갱신값을 시크릿에 되돌려 썼습니다"
+            fi
+            rm -f "$RUNNER_TEMP/threads_token"
+          else
+            python threads.py --rotate
           fi
-          rm -f "$RUNNER_TEMP/threads_token"
 
       - name: 답변 블록 생성 (삽입은 픽토)
         if: ${{ !cancelled() }}   # 핀 제작이 실패해도 유통은 계속한다(11/23 #79)

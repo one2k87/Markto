@@ -259,6 +259,17 @@ def _llm_keys(model):
     return out
 
 
+_PAID_CALLS = {"n": 0}
+
+
+def _paid_cap():
+    """한 실행에서 유료 키를 몇 번까지 쓸지. 0 이하면 유료 키를 아예 쓰지 않는다."""
+    try:
+        return int(os.getenv("LLM_PAID_MAX_CALLS", "20"))
+    except ValueError:
+        return 20
+
+
 def llm(prompt, max_tokens=2000, temperature=0.7, retries=3, json_mode=False):
     """Gemini generateContent 단순 REST 호출. 모델마다 키를 순서대로 시도한다.
 
@@ -270,20 +281,38 @@ def llm(prompt, max_tokens=2000, temperature=0.7, retries=3, json_mode=False):
     if not _llm_keys(first):
         raise SystemExit("LLM_API_KEY 시크릿이 없습니다")
     models = [first] + ([LLM_FALLBACK] if first != LLM_FALLBACK else [])
-    gen = {"maxOutputTokens": max_tokens, "temperature": temperature,
-           "thinkingConfig": {"thinkingBudget": 0}}
+    base_gen = {"maxOutputTokens": max_tokens, "temperature": temperature,
+                "thinkingConfig": {"thinkingBudget": 0}}
     if json_mode:
-        gen["responseMimeType"] = "application/json"
-    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
+        base_gen["responseMimeType"] = "application/json"
     r = None
     paid = os.getenv("LLM_API_KEY_PAID", "").strip()
     for model in models:
+        # 모델마다 설정을 **새로 복사한다.** 예전에는 하나를 돌려 써서 앞 모델에서
+        # 일어난 변이(thinkingConfig 제거·maxOutputTokens 2배)가 뒤 모델까지 번졌고,
+        # 호출 수가 건당 최대 12회까지 불어났다(12/04 코드리뷰 P0 #7).
+        gen = dict(base_gen)
+        body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for ki, key in enumerate(_llm_keys(model)):
             who = "유료" if key == paid else "무료"
+            # 무료 키가 429 면 유료로 넘어가는데, 상한이 없으면 과금이 조용히 불어난다.
+            if paid and key == paid and _PAID_CALLS["n"] >= _paid_cap():
+                print(f"[llm] 유료 키 상한({_paid_cap()}회) 도달 — 건너뜁니다")
+                continue
             for i in range(retries):
-                r = requests.post(url, json=body, timeout=120,
-                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+                if paid and key == paid:
+                    _PAID_CALLS["n"] += 1
+                try:
+                    r = requests.post(url, json=body, timeout=120,
+                                      headers={"x-goog-api-key": key,
+                                               "Content-Type": "application/json"})
+                except requests.RequestException as e:
+                    # 예전에는 예외 처리가 없어 일시 타임아웃 한 번에 그날 작업이
+                    # 통째로 멈췄다(12/04 P0 #7). 백오프로 다시 시도한다.
+                    print(f"[llm] 통신 오류 — {e} (재시도 {i + 1}/{retries})")
+                    time.sleep(5 * (i + 1))
+                    continue
                 if r.status_code == 400 and "thinkingConfig" in gen:
                     print("[llm] 400 — thinkingConfig 제거 후 재시도")
                     gen.pop("thinkingConfig", None)

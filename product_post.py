@@ -143,7 +143,10 @@ def run(limit=None):
         if not meta["ok"]:
             print(f"[product] {link} 가 살아있지 않습니다 — 건너뜁니다.")
             continue
-        uid = uid or threads.user_id(tok)
+        # 설정에 적힌 계정이 맞는지 확인하고 간다. 예전에는 expect 를 넘기지 않아,
+        # 토큰을 잘못 받으면 **개인 계정에 제휴 글이 올라갔다** — 되돌릴 수 없는 사고다
+        # (12/04 코드리뷰 P0 #5). threads.py 의 일반 게시 경로는 이미 이렇게 한다.
+        uid = uid or threads.user_id(tok, (c.get("threads") or {}).get("expect_username"))
         text = compose(prod, link, site, meta.get("desc", ""))
         pid = threads.publish_one(text, tok, uid)
         if not pid:
@@ -159,6 +162,9 @@ def run(limit=None):
             rec["permalink"] = perma
         state["posts"].append(rec)
         sent_links.add(link)
+        # 게시 직후 바로 저장한다. 루프 끝에서 한 번만 저장하면 2건째에서 죽을 때
+        # 1건째 기록이 날아가고 **다음 날 같은 제품을 또 올린다**(12/04 P0 #6).
+        common.save_json(STATE, state)
         print(f"[product] {prod['key']} → {perma or pid}  (글 #{hit['id']})")
         n += 1
 

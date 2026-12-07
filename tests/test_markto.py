@@ -308,6 +308,70 @@ class TestAccessTier(Base):
         self.assertEqual(sites, ["pickdam", "wontheland"],
                          f"사이트당 1장씩이어야 한다 — 실제 {sites}")
 
+    def _게시_거부(self, tg_ok):
+        """publish_pin 이 **예외 없이 False** 를 돌려주는 경우(4xx·5xx)."""
+        import publish
+        cfg = common.cfg()
+        cfg["publish"]["mode"] = "pinterest"
+        orig_cfg, orig_pub = common.cfg, publish.publish_pin
+        orig_msg, orig_photo = common.telegram_msg, common.telegram_photo
+        common.cfg = lambda *a, **k: cfg
+        publish.publish_pin = lambda *a, **k: False
+        common.telegram_msg = lambda m: None
+        common.telegram_photo = lambda path, cap: tg_ok
+        common.save_json("queue.json", {"items": [self.post(1)]})
+        try:
+            made = make_pin.run(1, dry=False)
+        finally:
+            common.cfg, publish.publish_pin = orig_cfg, orig_pub
+            common.telegram_msg, common.telegram_photo = orig_msg, orig_photo
+        return made
+
+    def test_핀터레스트가_거부하면_텔레그램으로_내려간다(self):
+        """12/04 코드리뷰 P0 #2. publish_pin 은 4xx·5xx 에서 예외가 아니라 False 를
+        돌려준다. 예전 방어선은 예외만 잡아서 이 경우 폴백을 못 타고, 그런데도 장부에
+        기록돼 큐에서 빠졌다 — **그 글은 영영 게시되지 않았다.**"""
+        made = self._게시_거부(tg_ok=True)
+        self.assertEqual(len(made), 1)
+        self.assertEqual(made[0]["mode"], "telegram_fallback")
+
+    def test_어디에도_못_보내면_큐에_남긴다(self):
+        """같은 항목의 뒷면. 핀터레스트도 텔레그램도 실패했는데 장부에 남기면
+        큐에서 빠지고 done_ids 에 들어가 글이 유실된다. 아무 데도 못 보냈으면 남긴다."""
+        made = self._게시_거부(tg_ok=False)
+        self.assertEqual(made, [], "못 보낸 글을 장부에 남기면 안 됩니다")
+        left = [i["id"] for i in common.load_json("queue.json", {"items": []})["items"]]
+        self.assertIn(1, left, "큐에 남아 다음 실행이 다시 집어야 합니다")
+
+    def test_둘째_건에서_죽어도_첫째_기록은_남는다(self):
+        """12/04 코드리뷰 P0 #6. 루프 끝에서 한 번만 저장하면 2건째에서 죽을 때
+        1건째 기록이 날아가고 **다음 날 같은 글을 또 올린다.**"""
+        import publish
+        cfg = common.cfg()
+        cfg["publish"]["mode"] = "pinterest"
+        orig_cfg, orig_pub = common.cfg, publish.publish_pin
+        common.cfg = lambda *a, **k: cfg
+        calls = {"n": 0}
+
+        def once_then_boom(*a, **k):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return "111"
+            raise KeyboardInterrupt("두 번째에서 죽음")   # 폴백이 삼키지 않는 예외
+        publish.publish_pin = once_then_boom
+        common.save_json("queue.json", {"items": [self.post(1), self.post(2)]})
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                make_pin.run(2, dry=False)
+        finally:
+            common.cfg, publish.publish_pin = orig_cfg, orig_pub
+        saved = common.load_json("pins.json", {"pins": []})["pins"]
+        self.assertEqual(len(saved), 1, "1건째는 디스크에 남아 있어야 합니다")
+        self.assertEqual(saved[0]["pin_id"], "111")
+        left = [i["id"] for i in common.load_json("queue.json", {"items": []})["items"]]
+        self.assertNotIn(1, left, "1건째는 큐에서 빠져 있어야 합니다")
+        self.assertIn(2, left, "2건째는 큐에 남아 다시 시도돼야 합니다")
+
     def test_게시_성공하면_핀id를_장부에_남긴다(self):
         """publish_pin 은 성공 시 핀 id 문자열을 돌려준다(11/24 run #80 실측:
         pin_id=1127096244309269138). 예전 코드는 bool 로만 쓰고 버려서 나중에
@@ -352,6 +416,63 @@ class TestAccessTier(Base):
         self.assertTrue(all(r["mode"] == "telegram_fallback" for r in made))
         self.assertEqual(len(photos), 2)
         self.assertTrue(any("핀터레스트" in m for m in msgs), "텔레그램으로 알려야 한다")
+
+
+class TestLLM가드(Base):
+    """12/04 코드리뷰 P0 #7 — 통신 오류 미처리와 유료 키 폭증."""
+
+    class _Resp:
+        def __init__(self, code, payload=None):
+            self.status_code, self._p, self.text = code, payload or {}, ""
+
+        def json(self):
+            return self._p
+
+    OK = {"candidates": [{"content": {"parts": [{"text": "좋아요"}]},
+                          "finishReason": "STOP"}]}
+
+    def setUp(self):
+        super().setUp()
+        self.orig_post, self.orig_sleep = common.requests.post, common.time.sleep
+        common.time.sleep = lambda *_a: None
+        os.environ["LLM_API_KEY"] = "free"
+        os.environ["LLM_MODEL"] = ""
+        common._PAID_CALLS["n"] = 0
+
+    def tearDown(self):
+        common.requests.post, common.time.sleep = self.orig_post, self.orig_sleep
+        for k in ("LLM_API_KEY", "LLM_API_KEY_PAID", "LLM_PAID_MAX_CALLS", "LLM_MODEL"):
+            os.environ.pop(k, None)
+        common._PAID_CALLS["n"] = 0
+        super().tearDown()
+
+    def test_통신_오류는_재시도로_넘긴다(self):
+        """예전에는 requests 예외를 안 잡아 일시 타임아웃 한 번에 그날이 멈췄다."""
+        calls = {"n": 0}
+
+        def flaky(*a, **k):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise common.requests.RequestException("일시 타임아웃")
+            return self._Resp(200, self.OK)
+        common.requests.post = flaky
+        self.assertEqual(common.llm("안녕"), "좋아요")
+        self.assertEqual(calls["n"], 2, "한 번 실패 뒤 다시 시도해야 합니다")
+
+    def test_유료_키는_상한을_넘기지_않는다(self):
+        """무료 키 429 면 유료로 넘어가는데, 상한이 없으면 과금이 조용히 불어난다."""
+        os.environ["LLM_API_KEY_PAID"] = "paid"
+        os.environ["LLM_PAID_MAX_CALLS"] = "0"      # 유료 키를 아예 쓰지 않는다
+        used = []
+
+        def by_key(*a, **k):
+            used.append(k["headers"]["x-goog-api-key"])
+            return self._Resp(429)
+        common.requests.post = by_key
+        with self.assertRaises(RuntimeError):
+            common.llm("안녕")
+        self.assertNotIn("paid", used, "상한이 0이면 유료 키를 쓰면 안 됩니다")
+        self.assertIn("free", used)
 
 
 class TestTelegramEnv(Base):
@@ -1403,11 +1524,26 @@ class TestSiteShare(Base):
         # 「앞쪽 N개를 픽담으로 정렬」 방식이 틀리는 지점이다 — 첫 픽담 글이 걸러지면
         # 몫이 조용히 원더랜드로 넘어간다. 1단 통과는 큐를 끝까지 내려가야 한다.
         self._queue(pickdam_ids=(901, 902), wontheland_ids=(801, 802, 803))
+        # sent=True 가 「이미 내보낸 글」의 표시다. 12/04 코드리뷰 P0 #1 수정으로
+        # **실패 기록(sent=False)은 더 이상 재시도를 막지 않는다** — 그래서 이 대역도
+        # 성공 기록이어야 「이미 핀이 있다」는 뜻이 된다.
         common.save_json("pins.json", {"pins": [
-            {"site": "pickdam", "post_id": 901, "made_at": "2026-01-01T00:00:00"}]})
+            {"site": "pickdam", "post_id": 901, "made_at": "2026-01-01T00:00:00",
+             "sent": True}]})
         made = make_pin.run(2, dry=False)
         self.assertIn("pickdam", [m["site"] for m in made])
         self.assertIn(902, [m["post_id"] for m in made])
+
+    def test_실패한_글은_다음_실행에서_다시_시도된다(self):
+        """12/04 코드리뷰 P0 #1. done_ids 가 성공·실패를 가리지 않아, 한 번 전송에
+        실패한 글은 **영구히 다시 시도되지 않았다.** 보낸 적이 있는 글만 끝난 것으로 친다."""
+        self._queue(pickdam_ids=(901,), wontheland_ids=())
+        common.save_json("pins.json", {"pins": [
+            {"site": "pickdam", "post_id": 901, "made_at": "2026-01-01T00:00:00",
+             "sent": False}]})
+        made = make_pin.run(1, dry=False)
+        self.assertEqual([m["post_id"] for m in made], [901],
+                         "실패 기록은 재시도를 막지 않아야 합니다")
 
     def test_몫이_per_run을_넘기지_않는다(self):
         self._queue(pickdam_ids=(901, 902, 903), wontheland_ids=(801, 802))
@@ -1433,7 +1569,10 @@ class TestProductLinkOnlyPosts(Base):
                       threads.token, threads.user_id,
                       threads.publish_one, threads.permalink)
         threads.token = lambda: "T"
-        threads.user_id = lambda tok: "U"
+        # 12/04 코드리뷰 P0 #5 — product_post 는 expect_username 을 넘겨야 한다.
+        # 대역이 그 인자를 받도록 하고, 실제로 넘어오는지 아래 테스트가 확인한다.
+        self.uid_calls = []
+        threads.user_id = lambda tok, expect=None: (self.uid_calls.append(expect), "U")[1]
         threads.permalink = lambda pid, tok=None: f"https://threads.com/p/{pid}"
 
         def fake_publish(text, tok, uid):
@@ -1457,6 +1596,16 @@ class TestProductLinkOnlyPosts(Base):
         n = self.pp.run(2)
         self.assertEqual(n, 0, "글이 없으면 한 건도 올리지 않는다")
         self.assertEqual(self.published, [], "모아보기 링크로라도 올려서는 안 된다")
+
+    def test_상품_포스트도_게시_계정을_검증한다(self):
+        """12/04 코드리뷰 P0 #5. threads.py 의 일반 게시 경로는 expect_username 으로
+        토큰 주인을 확인하는데 product_post.py 만 빠져 있었다. 토큰을 잘못 받으면
+        **개인 계정에 제휴 글이 올라간다** — 되돌릴 수 없는 사고라 코드가 먼저 막는다."""
+        self.pp.run(1)
+        want = (common.cfg().get("threads") or {}).get("expect_username")
+        self.assertTrue(self.uid_calls, "user_id 가 불리지 않았습니다")
+        self.assertEqual(self.uid_calls[0], want,
+                         f"expect_username({want!r}) 을 넘겨야 합니다 — 실제 {self.uid_calls[0]!r}")
 
     def test_나간_링크에는_kok이_없다(self):
         self.pp.products = lambda url=None: [self._prod("가습기", ["가습기"]),

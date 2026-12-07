@@ -32,6 +32,23 @@ def gallery_dir():
     return os.path.join(common.ROOT, "dashboard", "pins")
 
 
+def _to_telegram(path, copy, post, site, cfg, why):
+    """핀터레스트가 안 될 때의 폴백 — 텔레그램으로 보낸다(11/22 이전의 정상 동작).
+
+    여기서는 어떤 예외도 밖으로 내보내지 않는다. 한 사이트의 사고가 그날 유통 전체를
+    멈추면 안 된다(11/23 run #79 에서 실제로 하루가 멈췄다).
+    """
+    print(f"[pinterest] {post['site']} 자동 게시 불가 — {why}")
+    try:
+        common.telegram_msg(
+            f"[마크토] 핀터레스트 자동 게시가 안 돼 텔레그램으로 보냅니다"
+            f" ({site['name']})\n{why}")
+        return common.telegram_photo(path, caption(post, copy, site, cfg))
+    except Exception as e:      # noqa: BLE001 — 폴백까지 실패해도 그날을 멈추지 않는다
+        print(f"[fallback] 텔레그램 전송도 실패 — {e}")
+        return False
+
+
 def publish_to_gallery(path, keep=GALLERY_KEEP):
     """핀 이미지를 대시보드가 볼 수 있는 곳으로 복사하고, 최근 keep장만 남긴다.
 
@@ -170,7 +187,10 @@ def run(n=None, dry=False):
         print(f"[make] 오늘 상한({cfg['quota']['per_day']}건) 도달 — 생성하지 않습니다")
         return []
 
-    done_ids = {(p.get("site"), p.get("post_id")) for p in pins["pins"]}
+    # 보낸 적이 있는 글만 「끝난 것」으로 친다. 예전에는 sent=False 인 실패 기록까지
+    # 차단해, 한 번 실패한 글은 **영구히 다시 시도되지 않았다**(12/04 코드리뷰 P0 #1).
+    # ※ 같은 항목의 「min_hours 경과분 해제(30일 재게시)」는 F 지시로 첫 판매 전까지 보류다.
+    done_ids = {(p.get("site"), p.get("post_id")) for p in pins["pins"] if p.get("sent")}
     made = []
 
     # ── 사이트별 최소 몫 (2026-11-10 F 승인) ────────────────────────────────
@@ -238,16 +258,26 @@ def run(n=None, dry=False):
                     # SystemExit·KeyboardInterrupt 까지 잡으려고 BaseException 을 쓴다.
                     if isinstance(e, KeyboardInterrupt):
                         raise
-                    print(f"[pinterest] {post['site']} 자동 게시 불가 — {e}")
                     mode_used = "telegram_fallback"
-                    try:
-                        common.telegram_msg(
-                            f"[마크토] 핀터레스트 자동 게시가 안 돼 텔레그램으로 보냅니다"
-                            f" ({site['name']})\n{e}")
-                        sent = common.telegram_photo(path, caption(post, copy, site, cfg))
-                    except Exception as e2:      # noqa: BLE001 — 폴백까지 실패해도 그날을 멈추지 않는다
-                        print(f"[fallback] 텔레그램 전송도 실패 — {e2}")
-                        sent = False
+                    sent = _to_telegram(path, copy, post, site, cfg, e)
+
+                # publish_pin 은 4xx·5xx 에서 **예외 대신 False** 를 돌려준다. 위 except 는
+                # 그걸 못 잡으므로 여기서 한 번 더 받는다. 예전에는 이 경우 폴백도 못 타고
+                # 장부에만 기록돼 큐에서 빠졌다 — **그 글은 영영 게시되지 않았다**
+                # (12/04 코드리뷰 P0 #2).
+                if not sent:
+                    mode_used = "telegram_fallback"
+                    sent = _to_telegram(path, copy, post, site, cfg,
+                                        "핀터레스트가 게시를 거부했습니다")
+
+            # 핀터레스트도 텔레그램도 실패했으면 **장부에 남기지 않는다.** 남기면 큐에서
+            # 빠지고 done_ids 에 들어가 그 글이 유실된다. 아무 데도 못 보냈으면
+            # 큐에 그대로 두고 다음 실행이 다시 집게 한다(12/04 P0 #2).
+            # ※ telegram 모드는 해당 없다 — 거기서 sent=False 는 「텔레그램 자격이 없다」는
+            #   뜻일 뿐이고(핀 이미지는 만들어졌다), 핀터레스트 전환 전의 정상 동작이었다.
+            if not dry and not sent and cfg["publish"]["mode"] == "pinterest":
+                print(f"[make] {post['site']}#{post['id']} — 어디에도 못 보내 큐에 남겨 둡니다")
+                continue
 
             rec = {
                 "site": post["site"], "post_id": post["id"], "post_title": post["title"],
@@ -267,6 +297,12 @@ def run(n=None, dry=False):
                 rec["fallback_copy"] = True
             if not dry:
                 pins["pins"].append(rec)
+                # 게시 직후 바로 저장한다. 루프 끝에서 한 번만 저장하면 2건째에서 죽을 때
+                # 1건째 기록이 날아가고 **다음 날 같은 글을 또 올린다**(12/04 P0 #6).
+                common.save_json("pins.json", pins)
+                q["items"] = [it for it in q["items"]
+                              if (it["site"], it["id"]) != (post["site"], post["id"])]
+                common.save_json("queue.json", q)
             made.append(rec)
             picked.add(key)
             got += 1
@@ -274,10 +310,10 @@ def run(n=None, dry=False):
             break
 
     if not dry:
+        # 건마다 이미 저장했다(P0 #6). 여기서는 마무리로 한 번 더 맞춰 둔다.
         common.save_json("pins.json", pins)
-        # 큐에서 소진분 제거 — 다음 실행이 같은 글을 다시 집지 않도록
         used = {(m["site"], m["post_id"]) for m in made}
-        q["items"] = [it for it in items if (it["site"], it["id"]) not in used]
+        q["items"] = [it for it in q["items"] if (it["site"], it["id"]) not in used]
         common.save_json("queue.json", q)
     print(f"[make] {len(made)}건 생성 (오늘 누적 {made_today + len(made)}/{cfg['quota']['per_day']})")
     return made

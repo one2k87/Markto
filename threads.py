@@ -186,13 +186,17 @@ def rotate(write_path=None):
     days = int((ttl or 0) / 86400)
     print(f"[threads] 토큰 갱신 — 남은 수명 {days}일")
 
+    # 경고는 분기와 무관하게 먼저 한다. 예전에는 write_path 가 있으면 여기서 바로
+    # return 해 _warn 에 도달하지 못했고, 워크플로는 **항상** 경로를 넘겼다 —
+    # 즉 만료 경고가 한 번도 울린 적이 없다(12/04 코드리뷰 P0 #3).
+    # 되돌려쓰기가 성공했는지는 threads.py 가 알 수 없으므로, 수명이 짧으면 알린다.
+    # 정상 회전 중이면 days 가 60 근처라 울리지 않는다.
+    if days <= WARN_DAYS:
+        _warn(days)
+
     if write_path:
         with open(write_path, "w", encoding="utf-8") as f:
             f.write(new)
-        return True
-
-    if days <= WARN_DAYS:
-        _warn(days)
     return True
 
 
