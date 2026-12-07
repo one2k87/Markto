@@ -172,12 +172,30 @@
   "https://wontheland.com/iphone-13-notification-fix-guide/",
   "https://pickdam.com/foldable-measuring-spoon-3in1/",
   "https://wontheland.com/iphone-sound-suddenly-changes-attention-aware/",
-  "https://wontheland.com/iphone13-screen-freeze-force-restart/"
+  "https://wontheland.com/iphone13-screen-freeze-force-restart/",
+  "https://pickdam.com/mini-kimchi-refrigerator-39l/",
+  "https://wontheland.com/iphone-15-force-restart-senior-guide/"
  ],
- "last_at": "2026-12-06T17:58:02+09:00",
+ "last_at": "2026-12-07T18:56:39+09:00",
  "last_run": {
-  "at": "2026-12-06T17:58:02+09:00",
+  "at": "2026-12-07T18:56:39+09:00",
   "results": [
+   {
+    "site": "pickdam",
+    "ep": "https://searchadvisor.naver.com/indexnow",
+    "status": 200,
+    "n": 1,
+    "ok": true,
+    "body": ""
+   },
+   {
+    "site": "pickdam",
+    "ep": "https://api.indexnow.org/indexnow",
+    "status": 200,
+    "n": 1,
+    "ok": true,
+    "body": ""
+   },
    {
     "site": "wontheland",
     "ep": "https://searchadvisor.naver.com/indexnow",
@@ -197,27 +215,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-17T18:18:42+09:00",
-   "results": [
-    {
-     "site": "pickdam",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "pickdam",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-11-18T17:38:03+09:00",
    "results": [
@@ -505,6 +502,43 @@
   {
    "at": "2026-12-06T17:58:02+09:00",
    "results": [
+    {
+     "site": "wontheland",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "wontheland",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2026-12-07T18:56:39+09:00",
+   "results": [
+    {
+     "site": "pickdam",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "pickdam",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
     {
      "site": "wontheland",
      "ep": "https://searchadvisor.naver.com/indexnow",
