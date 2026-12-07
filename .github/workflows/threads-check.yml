@@ -33,6 +33,11 @@ jobs:
           POST_COUNT: ${{ github.event.inputs.post_count }}
         run: |
           COUNT="${POST_COUNT:-}"
-          case "$COUNT" in ''|*[!0-9]*) COUNT="" ;; esac
+          # 비어 있으면 「입력 안 함」이라 설정의 기본값을 쓴다. 숫자가 아니면
+          # 조용히 기본값으로 가지 않고 멈춘다 — 의도치 않은 게시를 막는다(12/07 2차 P1 #3).
+          case "$COUNT" in
+            '') : ;;
+            *[!0-9]*) echo "::error::POST_COUNT 는 숫자여야 합니다: $COUNT"; exit 1 ;;
+          esac
           python collect.py
           python threads.py $COUNT

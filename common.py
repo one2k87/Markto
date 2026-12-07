@@ -296,12 +296,14 @@ def llm(prompt, max_tokens=2000, temperature=0.7, retries=3, json_mode=False):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for ki, key in enumerate(_llm_keys(model)):
             who = "유료" if key == paid else "무료"
-            # 무료 키가 429 면 유료로 넘어가는데, 상한이 없으면 과금이 조용히 불어난다.
-            if paid and key == paid and _PAID_CALLS["n"] >= _paid_cap():
-                print(f"[llm] 유료 키 상한({_paid_cap()}회) 도달 — 건너뜁니다")
-                continue
             for i in range(retries):
+                # 무료 키가 429 면 유료로 넘어가는데, 상한이 없으면 과금이 조용히 불어난다.
+                # 검사는 **재시도 한 번마다** 한다 — 키 단위로만 보면 재시도 횟수만큼
+                # 상한을 넘긴다(12/07 2차 리뷰 P1 #1).
                 if paid and key == paid:
+                    if _PAID_CALLS["n"] >= _paid_cap():
+                        print(f"[llm] 유료 키 상한({_paid_cap()}회) 도달 — 건너뜁니다")
+                        break
                     _PAID_CALLS["n"] += 1
                 try:
                     r = requests.post(url, json=body, timeout=120,
@@ -328,7 +330,8 @@ def llm(prompt, max_tokens=2000, temperature=0.7, retries=3, json_mode=False):
                         if ki > 0:
                             print(f"[llm] {who} 키로 성공")
                         return text
-                    except (KeyError, IndexError, TypeError):
+                    except (KeyError, IndexError, TypeError, ValueError):
+                        # ValueError = 200 인데 본문이 JSON 이 아닌 경우(12/07 2차 P1 #1).
                         pass
                 if r.status_code in (401, 403, 404, 429):
                     print(f"[llm] {model} {who} 키 {r.status_code} — 다음 키/모델로 전환")

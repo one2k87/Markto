@@ -58,7 +58,12 @@ jobs:
           PIN_COUNT: ${{ github.event.inputs.count }}
         run: |
           COUNT="${PIN_COUNT:-}"
-          case "$COUNT" in ''|*[!0-9]*) COUNT="" ;; esac
+          # 비어 있으면 「입력 안 함」이라 설정의 기본값을 쓴다. 숫자가 아니면
+          # 조용히 기본값으로 가지 않고 멈춘다 — 의도치 않은 게시를 막는다(12/07 2차 P1 #3).
+          case "$COUNT" in
+            '') : ;;
+            *[!0-9]*) echo "::error::PIN_COUNT 는 숫자여야 합니다: $COUNT"; exit 1 ;;
+          esac
           python make_pin.py $COUNT
 
       # 핀 제작과 독립적으로 돈다 — 핀을 못 만든 날도 색인 통보는 나가야 한다.
