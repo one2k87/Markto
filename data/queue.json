@@ -1,18 +1,6 @@
 {
- "built_at": "2026-12-08T20:55:30+09:00",
+ "built_at": "2026-12-09T21:55:41+09:00",
  "items": [
-  {
-   "id": 32,
-   "site": "pickdam",
-   "title": "정수기 고장 시 수리비 12만 원 넘는다면, 새 렌탈 위약금 50만 원까지 면제받고 교체하는 3가지 방법",
-   "url": "https://pickdam.com/broken-water-purifier-rental-penalty-waiver-strategy/",
-   "excerpt": "2026년 9월, 고장 난 정수기 수리 비용이 부담될 때 새 정수기 렌탈로 갈아타면서 기존 위약금을 면제받는 실질적인 방법을 알아봅니다. 복잡한 위약금 구조를 이해하고 현명하게 대처하는 전략을 확인하세요.",
-   "date": "2026-09-04T10:00:51",
-   "categories": [
-    2,
-    17
-   ]
-  },
   {
    "id": 51,
    "site": "pickdam",
@@ -457,6 +445,18 @@
    ]
   },
   {
+   "id": 730,
+   "site": "pickdam",
+   "title": "창문 뽁뽁이 두께 4mm vs 8mm, 유리창 결로 막는 단열 에어캡 고르는 기준",
+   "url": "https://pickdam.com/window-insulation-bubble-wrap-4mm-8mm/",
+   "excerpt": "단열 뽁뽁이는 4mm와 8mm의 열관류율 저감 효과가 최대 2배 차이 납니다. 창문 환경에 맞춘 규격 선택법과 결로 곰팡이를 방지하는 단계별 자가 시공 절차를 확인해보세요.",
+   "date": "2026-11-09T10:34:28",
+   "categories": [
+    16,
+    2
+   ]
+  },
+  {
    "id": 988,
    "site": "pickdam",
    "title": "자동 회전 믹스컵 충전식 1년 만에 고장 나는 이유, IPX7 방수 등급과 300회 충전 수명 관리법",
@@ -499,6 +499,18 @@
    "url": "https://pickdam.com/mini-kimchi-refrigerator-39l/",
    "excerpt": "원룸 1인가구가 스탠드형 대신 미니 김치냉장고 39L 뚜껑형을 사야 하는 이유와 두 제품군 비교 기준을 2026년 기준 실측 데이터로 확인하세요.",
    "date": "2026-12-07T11:55:52",
+   "categories": [
+    19,
+    2
+   ]
+  },
+  {
+   "id": 1019,
+   "site": "pickdam",
+   "title": "원룸 3단 분리수거함 가로폭 25cm vs 35cm, 싱크대 옆 틈새에 넣을 때 반드시 실측해야 하는 이유",
+   "url": "https://pickdam.com/3-tier-recycling-bin-narrow-space/",
+   "excerpt": "원룸 싱크대 옆 좁은 공간에 3단 분리수거함을 설치할 때 반드시 확인해야 할 폭 30cm 이하 규격과 실패 없는 선택 기준을 2026년 기준 공개합니다.",
+   "date": "2026-12-09T15:12:47",
    "categories": [
     19,
     2
@@ -703,17 +715,6 @@
    ]
   },
   {
-   "id": 3541,
-   "site": "wontheland",
-   "title": "s24 배터리 교체 비용, 무상 수리 조건 2가지와 울트라 모델별 가격",
-   "url": "https://wontheland.com/galaxy-s24-battery-replacement-cost-and-checklist/",
-   "excerpt": "갤럭시 s24 배터리 교체 비용 확인과 서비스센터 방문 전 필수 준비물 3가지를 정리했습니다. 1년 보증 기간 내 무상 조건, 사진 유실 없는 수리 모드 설정법까지 빠짐없이 담았습니다.",
-   "date": "2026-11-13T15:35:51",
-   "categories": [
-    2004
-   ]
-  },
-  {
    "id": 3640,
    "site": "wontheland",
    "title": "아이폰13 전화 수신 오류, 무작정 초기화하면 사진 다 날아갑니다",
@@ -830,6 +831,17 @@
    "url": "https://wontheland.com/transfer-iphone-se-photos-to-pc/",
    "excerpt": "아이폰 사진 컴퓨터로 옮기기 방법을 찾고 계신가요? 복잡한 프로그램 없이 정품 케이블 하나로 윈도우 PC에 안전하게 백업하는 3가지 경로와 HEIC 변환 설정까지 확인하세요.",
    "date": "2026-12-08T16:20:55",
+   "categories": [
+    2002
+   ]
+  },
+  {
+   "id": 3872,
+   "site": "wontheland",
+   "title": "갤럭시 A15 잠금화면 해제, 무턱대고 비밀번호부터 초기화하면 안 되는 이유",
+   "url": "https://wontheland.com/galaxy-a15-lock-screen-unlock-settings/",
+   "excerpt": "갤럭시 A15 잠금화면 해제 방법을 찾고 계신가요? 부모님 효도폰으로 쓰실 때 비밀번호나 패턴 없이 드래그로 화면 여는 설정 경로와 잠금 분실 시 데이터 유실 없이 해결하는 순서를 정리했습니다.",
+   "date": "2026-12-09T15:12:43",
    "categories": [
     2002
    ]
