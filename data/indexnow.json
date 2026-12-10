@@ -177,28 +177,13 @@
   "https://wontheland.com/iphone-15-force-restart-senior-guide/",
   "https://wontheland.com/transfer-iphone-se-photos-to-pc/",
   "https://pickdam.com/3-tier-recycling-bin-narrow-space/",
-  "https://wontheland.com/galaxy-a15-lock-screen-unlock-settings/"
+  "https://wontheland.com/galaxy-a15-lock-screen-unlock-settings/",
+  "https://wontheland.com/galaxy-lock-screen-clock-size-adjustment/"
  ],
- "last_at": "2026-12-09T21:55:55+09:00",
+ "last_at": "2026-12-11T00:27:28+09:00",
  "last_run": {
-  "at": "2026-12-09T21:55:55+09:00",
+  "at": "2026-12-11T00:27:28+09:00",
   "results": [
-   {
-    "site": "pickdam",
-    "ep": "https://searchadvisor.naver.com/indexnow",
-    "status": 200,
-    "n": 1,
-    "ok": true,
-    "body": ""
-   },
-   {
-    "site": "pickdam",
-    "ep": "https://api.indexnow.org/indexnow",
-    "status": 200,
-    "n": 1,
-    "ok": true,
-    "body": ""
-   },
    {
     "site": "wontheland",
     "ep": "https://searchadvisor.naver.com/indexnow",
@@ -218,27 +203,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-24T10:20:29+09:00",
-   "results": [
-    {
-     "site": "pickdam",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 13,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "pickdam",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 13,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-11-24T20:06:02+09:00",
    "results": [
@@ -558,6 +522,27 @@
      "ok": true,
      "body": ""
     },
+    {
+     "site": "wontheland",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "wontheland",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2026-12-11T00:27:28+09:00",
+   "results": [
     {
      "site": "wontheland",
      "ep": "https://searchadvisor.naver.com/indexnow",

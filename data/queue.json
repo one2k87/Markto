@@ -1,18 +1,6 @@
 {
- "built_at": "2026-12-09T21:55:41+09:00",
+ "built_at": "2026-12-11T00:27:11+09:00",
  "items": [
-  {
-   "id": 51,
-   "site": "pickdam",
-   "title": "고효율 가전 환급 최대 30만원, 올해 안에 받으려면 충족할 4가지 조건",
-   "url": "https://pickdam.com/high-efficiency-appliance-energy-cashback-2026-09/",
-   "excerpt": "2026년 9월 기준 고효율 가전제품 구매 시 받을 수 있는 에너지 캐시백과 정부 지원 환급 혜택을 비교합니다. 우리 집에 맞는 신청 방법과 흔한 실수, 주의할 점까지 확인하고 전기 요금 절약하세요.",
-   "date": "2026-09-05T09:58:27",
-   "categories": [
-    19,
-    2
-   ]
-  },
   {
    "id": 53,
    "site": "pickdam",
@@ -715,17 +703,6 @@
    ]
   },
   {
-   "id": 3640,
-   "site": "wontheland",
-   "title": "아이폰13 전화 수신 오류, 무작정 초기화하면 사진 다 날아갑니다",
-   "url": "https://wontheland.com/iphone13-call-reception-error-senior-guide/",
-   "excerpt": "부모님 아이폰 13 전화 수신 안됨 문제 해결하는 방법과 통신 설정 확인 절차를 정리했습니다. 기기 고장으로 오해해 서비스센터를 방문하기 전, 3가지 통신 설정을 점검해 3분 만에 수신 먹통을 해결하는 방법을 안내합니다.",
-   "date": "2026-11-15T10:20:14",
-   "categories": [
-    2002
-   ]
-  },
-  {
    "id": 3642,
    "site": "wontheland",
    "title": "아이폰 통화중 끊김 해결 3가지 말문 대본으로 5분 만에 끝내기",
@@ -842,6 +819,17 @@
    "url": "https://wontheland.com/galaxy-a15-lock-screen-unlock-settings/",
    "excerpt": "갤럭시 A15 잠금화면 해제 방법을 찾고 계신가요? 부모님 효도폰으로 쓰실 때 비밀번호나 패턴 없이 드래그로 화면 여는 설정 경로와 잠금 분실 시 데이터 유실 없이 해결하는 순서를 정리했습니다.",
    "date": "2026-12-09T15:12:43",
+   "categories": [
+    2002
+   ]
+  },
+  {
+   "id": 3876,
+   "site": "wontheland",
+   "title": "갤럭시 잠금화면 시계 크기, 3분 만에 최대로 키우는 조작법",
+   "url": "https://wontheland.com/galaxy-lock-screen-clock-size-adjustment/",
+   "excerpt": "갤럭시 잠금화면 시계 크기 및 위치 변경 방법 안내입니다. 별도 앱 설치 없이 기본 편집 화면에서 크기를 키우고 카카오톡 알림 아이콘이 가려지지 않게 조절하는 순서를 정리했습니다.",
+   "date": "2026-12-10T19:00:26",
    "categories": [
     2002
    ]
