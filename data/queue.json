@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-11T00:27:11+09:00",
+ "built_at": "2026-12-12T01:32:28+09:00",
  "items": [
   {
    "id": 53,
@@ -445,12 +445,12 @@
    ]
   },
   {
-   "id": 988,
+   "id": 738,
    "site": "pickdam",
-   "title": "자동 회전 믹스컵 충전식 1년 만에 고장 나는 이유, IPX7 방수 등급과 300회 충전 수명 관리법",
-   "url": "https://pickdam.com/auto-mixing-cup-battery-waterproof/",
-   "excerpt": "자동 회전 믹스컵 충전식 제품의 2차 전지 교체 주기와 모터 방수 확인하는 방법을 2026년 기준 범위로 정리합니다.",
-   "date": "2026-11-30T11:59:55",
+   "title": "1인 가구 미니 세탁기 3kg, 통돌이와 드럼 선택 후회 막는 3가지 기준",
+   "url": "https://pickdam.com/mini-washing-machine-3kg-comparison/",
+   "excerpt": "1인 가구 미니 세탁기 3kg 구입 시 통돌이와 드럼의 탈수 소음과 배수구 구조를 비교해 후회 없는 선택 기준 3가지를 정리했습니다.",
+   "date": "2026-11-11T10:30:55",
    "categories": [
     19,
     2
@@ -501,6 +501,18 @@
    "date": "2026-12-09T15:12:47",
    "categories": [
     19,
+    2
+   ]
+  },
+  {
+   "id": 1027,
+   "site": "pickdam",
+   "title": "대림바스비데 자가 설치할 때 누수 막는 분기밸브 규격 확인 방법과 주의사항은 무엇일까요?",
+   "url": "https://pickdam.com/daelim-bidet-branch-valve-install/",
+   "excerpt": "대림바스비데 자가 설치 시 누수를 막으려면 15mm 분기밸브 규격 확인과 테프론테이프 15바퀴 감기가 핵심입니다. 2026년 기준 주의사항을 확인하세요.",
+   "date": "2026-12-11T20:12:30",
+   "categories": [
+    15,
     2
    ]
   },
@@ -703,17 +715,6 @@
    ]
   },
   {
-   "id": 3642,
-   "site": "wontheland",
-   "title": "아이폰 통화중 끊김 해결 3가지 말문 대본으로 5분 만에 끝내기",
-   "url": "https://wontheland.com/iphone-call-drop-remote-fix-senior/",
-   "excerpt": "어르신 아이폰 15 전화 끊김 현상 자녀가 원격으로 해결해 드리는 점검 방법을 정리했습니다. 센터 방문 전 5분 만에 전화 설명 대본으로 오류를 바로잡으세요.",
-   "date": "2026-11-15T13:47:22",
-   "categories": [
-    2003
-   ]
-  },
-  {
    "id": 3651,
    "site": "wontheland",
    "title": "아이폰 비밀번호 분실 초기화, 사진을 지키려면 먼저 확인할 백업과 순서",
@@ -832,6 +833,17 @@
    "date": "2026-12-10T19:00:26",
    "categories": [
     2002
+   ]
+  },
+  {
+   "id": 3880,
+   "site": "wontheland",
+   "title": "모바일 신분증 발급 준비물 대리 신청 막힐 때 1번 창구 가기 전 챙길 서류",
+   "url": "https://wontheland.com/mobile-id-issuance-preparation-parents/",
+   "excerpt": "부모님 명의 모바일 신분증 발급 방법과 주민센터 방문 시 필수 준비물 차이를 정리했습니다. 대리 발급 불가 조건과 본인인증 오류 시 필요한 서류를 2026년 12월 행정안전부 기준 절차로 확인해 보세요.",
+   "date": "2026-12-11T20:12:47",
+   "categories": [
+    2004
    ]
   }
  ]
