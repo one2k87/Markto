@@ -181,12 +181,30 @@
   "https://wontheland.com/galaxy-lock-screen-clock-size-adjustment/",
   "https://pickdam.com/daelim-bidet-branch-valve-install/",
   "https://wontheland.com/mobile-id-issuance-preparation-parents/",
-  "https://wontheland.com/galaxy-s24-mobile-data-disconnect-fix/"
+  "https://wontheland.com/galaxy-s24-mobile-data-disconnect-fix/",
+  "https://pickdam.com/wireless-sensor-light-maintenance-cost/",
+  "https://wontheland.com/iphone-13-mini-lockscreen-clock-size/"
  ],
- "last_at": "2026-12-13T00:40:50+09:00",
+ "last_at": "2026-12-15T00:51:58+09:00",
  "last_run": {
-  "at": "2026-12-13T00:40:50+09:00",
+  "at": "2026-12-15T00:51:58+09:00",
   "results": [
+   {
+    "site": "pickdam",
+    "ep": "https://searchadvisor.naver.com/indexnow",
+    "status": 200,
+    "n": 1,
+    "ok": true,
+    "body": ""
+   },
+   {
+    "site": "pickdam",
+    "ep": "https://api.indexnow.org/indexnow",
+    "status": 200,
+    "n": 1,
+    "ok": true,
+    "body": ""
+   },
    {
     "site": "wontheland",
     "ep": "https://searchadvisor.naver.com/indexnow",
@@ -206,27 +224,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T18:39:49+09:00",
-   "results": [
-    {
-     "site": "wontheland",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "wontheland",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-11-27T18:44:39+09:00",
    "results": [
@@ -562,6 +559,43 @@
   {
    "at": "2026-12-13T00:40:50+09:00",
    "results": [
+    {
+     "site": "wontheland",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "wontheland",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2026-12-15T00:51:58+09:00",
+   "results": [
+    {
+     "site": "pickdam",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "pickdam",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
     {
      "site": "wontheland",
      "ep": "https://searchadvisor.naver.com/indexnow",
