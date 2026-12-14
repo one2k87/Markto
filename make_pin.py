@@ -118,6 +118,18 @@ def fallback_copy(post, site, tag_n=4):
     }
 
 
+def _drop_site_suffix(title, site):
+    """제목 끝의 「 - <사이트명>…」 꼬리를 뗀다.
+
+    사이트명으로만 자른다 — 일반 구분자 기준으로 자르면 「… 해결 3가지 - 꼭 확인」 처럼
+    내용의 일부를 날린다.
+    """
+    name = (site.get("name") or "").strip()
+    if not name:
+        return title
+    return re.sub(rf"\s*[-|–—]\s*{re.escape(name)}.*$", "", title or "").strip()
+
+
 def make_copy(post, site, cfg, dry=False):
     if dry or not (os.getenv("LLM_API_KEY") or os.getenv("LLM_API_KEY_PAID")):
         return fallback_copy(post, site, cfg["pin"]["hashtags_max"])
@@ -142,7 +154,12 @@ def make_copy(post, site, cfg, dry=False):
     # 제목·설명은 사람이 검색 노출용으로 다듬어 둔 Rank Math 값을 그대로 쓴다.
     # 이미지 문구·키커·해시태그만 LLM 몫이다 — 그건 Rank Math에 없는 값이다.
     if post.get("seo_title"):
-        j["title"] = strip_emoji(post["seo_title"])[:cfg["pin"]["title_max"]]
+        # 예전에는 여기서 글자 수로 **그냥 잘랐다.** SEO 제목은 끝에 「 - 원더랜드 생활정보」
+        # 같은 사이트명이 붙어 있어서, 핀 제목이 「… 5분 만에 끝내기 - 원더」 처럼 반토막
+        # 난 채로 공개됐다(2026-12-14 핀터레스트 프로필 실측). 사이트명을 떼고 clip 으로
+        # 낱말 경계에서 자른다.
+        j["title"] = clip(_drop_site_suffix(strip_emoji(post["seo_title"]), site),
+                          cfg["pin"]["title_max"])
     if post.get("seo_desc"):
         j["description"] = strip_emoji(post["seo_desc"])[:cfg["pin"]["desc_max"]]
     return j

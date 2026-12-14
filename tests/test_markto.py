@@ -475,6 +475,23 @@ class TestLLM가드(Base):
         self.assertIn("free", used)
 
 
+class TestPin제목(Base):
+    """2026-12-14 핀터레스트 프로필 실측 — 공개된 핀 제목이 반토막 나 있었다."""
+
+    def test_사이트명_꼬리를_떼고_낱말_경계에서_자른다(self):
+        site = {"name": "원더랜드"}
+        got = make_pin._drop_site_suffix(
+            "아이폰 통화중 끊김 해결 3가지 말문 대본으로 5분 만에 끝내기 - 원더랜드 생활정보", site)
+        self.assertEqual(got, "아이폰 통화중 끊김 해결 3가지 말문 대본으로 5분 만에 끝내기")
+        self.assertNotIn("원더", make_pin.clip(got, 40),
+                         "사이트명 조각이 제목에 남으면 안 됩니다")
+
+    def test_내용_속_구분자는_건드리지_않는다(self):
+        """사이트명이 아닌 하이픈까지 자르면 제목의 뜻이 날아간다."""
+        site = {"name": "픽담"}
+        t = "접이식 계량스푼 3-in-1 수납 비교"
+        self.assertEqual(make_pin._drop_site_suffix(t, site), t)
+
 class TestTelegramEnv(Base):
     """시크릿에 공백·따옴표가 섞여 들어오는 흔한 사고를 코드가 흡수하는지."""
 
