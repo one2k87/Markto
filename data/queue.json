@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-15T00:51:38+09:00",
+ "built_at": "2026-12-16T05:25:19+09:00",
  "items": [
   {
    "id": 53,
@@ -469,18 +469,6 @@
    ]
   },
   {
-   "id": 1019,
-   "site": "pickdam",
-   "title": "원룸 3단 분리수거함 가로폭 25cm vs 35cm, 싱크대 옆 틈새에 넣을 때 반드시 실측해야 하는 이유",
-   "url": "https://pickdam.com/3-tier-recycling-bin-narrow-space/",
-   "excerpt": "원룸 싱크대 옆 좁은 공간에 3단 분리수거함을 설치할 때 반드시 확인해야 할 폭 30cm 이하 규격과 실패 없는 선택 기준을 2026년 기준 공개합니다.",
-   "date": "2026-12-09T15:12:47",
-   "categories": [
-    19,
-    2
-   ]
-  },
-  {
    "id": 1027,
    "site": "pickdam",
    "title": "대림바스비데 자가 설치할 때 누수 막는 분기밸브 규격 확인 방법과 주의사항은 무엇일까요?",
@@ -703,17 +691,6 @@
    ]
   },
   {
-   "id": 3107,
-   "site": "wontheland",
-   "title": "구글 포토 vs 네이버 MYBOX, 스마트폰 사진 백업 어디가 나을까",
-   "url": "https://wontheland.com/senior-smartphone-photo-backup-google-naver-2026/",
-   "excerpt": "2026년 10월 기준, 시니어 스마트폰 사진 백업을 위해 구글 포토와 네이버 MYBOX 중 어떤 서비스를 고를지 고민이 많으시죠? 사용료, 무료 용량, 데이터 안전성까지 실제 차이점을 비교해보고 나에게 맞는 서비스 결정 방법을 알려드립니다.",
-   "date": "2026-10-16T13:06:34",
-   "categories": [
-    2002
-   ]
-  },
-  {
    "id": 3116,
    "site": "wontheland",
    "title": "카톡 영상통화 안될 때 방법, 화면 안 나옴·끊김부터 확인할 설정",
@@ -736,25 +713,14 @@
    ]
   },
   {
-   "id": 3787,
+   "id": 3134,
    "site": "wontheland",
-   "title": "아이폰 13 소리 조절 안됨, 음량 버튼으로 벨소리가 안 바뀔 때 켤 설정",
-   "url": "https://wontheland.com/iphone13-sound-control-fix/",
-   "excerpt": "따로 사는 부모님 전화가 계속 안 울릴 때 점검해야 할 핵심을 정리했습니다. 아이폰 13 소리 조절 안됨 현상의 설정 충돌과 복구 절차를 확인해보세요.",
-   "date": "2026-11-26T12:51:24",
+   "title": "알뜰폰 유심 교체 후 등록하는 법, 새 휴대폰에 혼자서 3단계로",
+   "url": "https://wontheland.com/senior-low-cost-phone-usim-change/",
+   "excerpt": "2026년 10월, 시니어 알뜰폰 유심칩을 새 휴대폰에 혼자 교체하는 3단계 방법을 알려드립니다. 유심 교체 중 흔히 겪는 실패 사례와 복구법, 그리고 자녀가 원격으로 도와주는 팁까지, 어르신도 걱정 없이 따라 할 수 있도록 자세히 설명합니다.",
+   "date": "2026-10-19T08:39:34",
    "categories": [
-    2002
-   ]
-  },
-  {
-   "id": 3798,
-   "site": "wontheland",
-   "title": "구글 비밀번호 찾기 인증번호 막혔을 때, 계정 복구 화면에서 할 순서",
-   "url": "https://wontheland.com/google-account-recovery-verification-guide/",
-   "excerpt": "부모님 스마트폰 교체 후 구글 비밀번호 찾기 본인확인 인증이 막혔을 때, 기존 계정 복구 가능 여부 점검 기준과 새 계정 전환 판단 분기표를 안내합니다.",
-   "date": "2026-12-01T19:15:13",
-   "categories": [
-    2006
+    2005
    ]
   },
   {
@@ -782,23 +748,12 @@
   {
    "id": 3823,
    "site": "wontheland",
-   "title": "아이폰 13 화면 멈춤 강제 재부팅, 버튼 3개 누르는 순서",
+   "title": "아이폰 13·15 화면 멈춤 강제 재부팅, 버튼 3개 누르는 순서",
    "url": "https://wontheland.com/iphone13-screen-freeze-force-restart/",
    "excerpt": "아이폰13 화면 멈춤 강제 재부팅 방법이 궁금하신가요? 터치 먹통 상태에서 서비스센터 방문 비용과 시간을 아끼는 3단계 강제 종료 순서와 실패 시 복구 요령을 안내합니다.",
    "date": "2026-12-06T11:50:04",
    "categories": [
     2002
-   ]
-  },
-  {
-   "id": 3863,
-   "site": "wontheland",
-   "title": "아이폰 15 강제 재부팅 방법, 검은 화면일 때 버튼 누르는 순서",
-   "url": "https://wontheland.com/iphone-15-force-restart-senior-guide/",
-   "excerpt": "아이폰 15 화면 갑자기 꺼짐 현상 발생 시 시니어 부모님 폰 강제 재부팅 해결 방법을 정리했습니다. 고령 부모님이 전화 통화로 성공하는 구체적인 물리 버튼 누름 박자와 긴급 신고 방지법, 무상 리셋과 공식 AS 분기 기준을 확인하세요.",
-   "date": "2026-12-07T11:55:56",
-   "categories": [
-    2006
    ]
   },
   {
