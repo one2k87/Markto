@@ -183,11 +183,12 @@
   "https://wontheland.com/mobile-id-issuance-preparation-parents/",
   "https://wontheland.com/galaxy-s24-mobile-data-disconnect-fix/",
   "https://pickdam.com/wireless-sensor-light-maintenance-cost/",
-  "https://wontheland.com/iphone-13-mini-lockscreen-clock-size/"
+  "https://wontheland.com/iphone-13-mini-lockscreen-clock-size/",
+  "https://pickdam.com/coupang-kitchen-items-guide/"
  ],
- "last_at": "2026-12-15T00:51:58+09:00",
+ "last_at": "2026-12-16T21:32:48+09:00",
  "last_run": {
-  "at": "2026-12-15T00:51:58+09:00",
+  "at": "2026-12-16T21:32:48+09:00",
   "results": [
    {
     "site": "pickdam",
@@ -204,47 +205,10 @@
     "n": 1,
     "ok": true,
     "body": ""
-   },
-   {
-    "site": "wontheland",
-    "ep": "https://searchadvisor.naver.com/indexnow",
-    "status": 200,
-    "n": 1,
-    "ok": true,
-    "body": ""
-   },
-   {
-    "site": "wontheland",
-    "ep": "https://api.indexnow.org/indexnow",
-    "status": 200,
-    "n": 1,
-    "ok": true,
-    "body": ""
    }
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-27T18:44:39+09:00",
-   "results": [
-    {
-     "site": "pickdam",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "pickdam",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-11-30T18:57:42+09:00",
    "results": [
@@ -606,6 +570,27 @@
     },
     {
      "site": "wontheland",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2026-12-16T21:32:48+09:00",
+   "results": [
+    {
+     "site": "pickdam",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "pickdam",
      "ep": "https://api.indexnow.org/indexnow",
      "status": 200,
      "n": 1,
