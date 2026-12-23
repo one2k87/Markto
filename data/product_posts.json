@@ -278,10 +278,19 @@
    "matched_post": 1019,
    "at": "2026-12-09T21:58:09+09:00",
    "permalink": "https://www.threads.com/@pickdam_home/post/DguoZ3yof1g"
+  },
+  {
+   "key": "드럼세탁기",
+   "name": "드럼세탁기 19kg (방문설치)",
+   "thread_id": "18050933975839336",
+   "link": "https://pickdam.com/drum-washer-19kg-installation-guide/",
+   "matched_post": 1079,
+   "at": "2026-12-23T16:24:56+09:00",
+   "permalink": "https://www.threads.com/@pickdam_home/post/DhSFaXulXjX"
   }
  ],
  "need_post": {
-  "at": "2026-12-22T16:39:40+09:00",
+  "at": "2026-12-23T16:24:56+09:00",
   "items": [
    {
     "key": "음식물처리기필터",
@@ -306,10 +315,6 @@
    {
     "key": "멀티쿠커",
     "name": "만능 멀티쿠커 (전골·전기냄비)"
-   },
-   {
-    "key": "드럼세탁기",
-    "name": "드럼세탁기 19kg (방문설치)"
    }
   ]
  }

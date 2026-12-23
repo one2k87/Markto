@@ -502,5 +502,12 @@
   "conditions": "지름 26cm 이하의 얕은 전골팬은 협소한 식탁에 유리하며, 국물 요리나 샤브샤브를 즐긴다면 깊이감이 8cm 이상인 모델을 골라야 합니다.",
   "title": "전기냄비 용량 2L vs 4L, 식탁 위 전골팬 고를 때 지름부터 재야 하는 이유",
   "url": "https://pickdam.com/multi-cooker-capacity-coating-guide/"
+ },
+ "pickdam:1079": {
+  "question": "드럼세탁기 19kg을 설치하려면 진입로와 배수관 규격을 어떻게 확인해야 하나요?",
+  "answer": "이동 경로의 가장 좁은 곳은 보통 폭 70cm, 높이 190cm 이상의 공간이 확보되어야 하며, 국내 표준 배수관 지름은 대략 50mm 안팎입니다. 문고리나 꺾이는 복도의 회전 반경을 고려해 5cm 이상의 여유를 두고 확인해야 합니다.",
+  "conditions": "구축 건물의 배수관이 표준보다 좁거나 넓은 경우, 세탁실 바닥 수평이 3도 이상 틀어져 있는 경우",
+  "title": "드럼세탁기 19kg 방문설치 전, 배수관 규격과 직렬 설치 공간 재는 법",
+  "url": "https://pickdam.com/drum-washer-19kg-installation-guide/"
  }
 }
