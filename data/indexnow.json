@@ -187,11 +187,12 @@
   "https://pickdam.com/coupang-kitchen-items-guide/",
   "https://pickdam.com/front-door-gasket-replacement-self-repair/",
   "https://pickdam.com/multi-cooker-capacity-coating-guide/",
-  "https://pickdam.com/drum-washer-19kg-installation-guide/"
+  "https://pickdam.com/drum-washer-19kg-installation-guide/",
+  "https://pickdam.com/bidet-valve-spec-guide/"
  ],
- "last_at": "2026-12-23T16:22:51+09:00",
+ "last_at": "2026-12-25T16:45:00+09:00",
  "last_run": {
-  "at": "2026-12-23T16:22:51+09:00",
+  "at": "2026-12-25T16:45:00+09:00",
   "results": [
    {
     "site": "pickdam",
@@ -212,27 +213,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-04T11:04:28+09:00",
-   "results": [
-    {
-     "site": "wontheland",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "wontheland",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-12-05T18:13:07+09:00",
    "results": [
@@ -567,6 +547,27 @@
   },
   {
    "at": "2026-12-23T16:22:51+09:00",
+   "results": [
+    {
+     "site": "pickdam",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "pickdam",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T16:45:00+09:00",
    "results": [
     {
      "site": "pickdam",

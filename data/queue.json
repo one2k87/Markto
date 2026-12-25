@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-24T16:32:50+09:00",
+ "built_at": "2026-12-25T16:44:46+09:00",
  "items": [
   {
    "id": 53,
@@ -512,6 +512,32 @@
    "url": "https://pickdam.com/trend-auto-dispenser-top3/",
    "excerpt": "자동 디스펜서 상위 세 제품을 가격·배송·쓰임으로 갈라 비교했습니다. 가격은 실제 화면에서 읽은 값입니다.",
    "date": "2026-11-23T08:13:00",
+   "categories": [
+    19,
+    2,
+    20
+   ]
+  },
+  {
+   "id": 874,
+   "site": "pickdam",
+   "title": "자동 섞이는 컵 톱3 비교 — 가격·배송·차이점",
+   "url": "https://pickdam.com/trend-auto-mix-cup-top3/",
+   "excerpt": "자동 섞이는 컵 상위 세 제품을 가격·배송·쓰임으로 갈라 비교했습니다. 가격은 실제 화면에서 읽은 값입니다.",
+   "date": "2026-11-23T08:13:04",
+   "categories": [
+    19,
+    2,
+    20
+   ]
+  },
+  {
+   "id": 875,
+   "site": "pickdam",
+   "title": "도마 가위 톱3 비교 — 가격·배송·차이점",
+   "url": "https://pickdam.com/trend-cutting-board-scissors-top3/",
+   "excerpt": "도마 가위 상위 세 제품을 가격·배송·쓰임으로 갈라 비교했습니다. 가격은 실제 화면에서 읽은 값입니다.",
+   "date": "2026-11-23T08:13:07",
    "categories": [
     19,
     2,
