@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T16:44:46+09:00",
+ "built_at": "2026-12-26T16:22:47+09:00",
  "items": [
   {
    "id": 53,
@@ -545,6 +545,19 @@
    ]
   },
   {
+   "id": 876,
+   "site": "pickdam",
+   "title": "접이식 계량스푼 톱3 비교 — 가격·배송·차이점",
+   "url": "https://pickdam.com/trend-folding-measuring-spoon-top3/",
+   "excerpt": "접이식 계량스푼 상위 세 제품을 가격·배송·쓰임으로 갈라 비교했습니다. 가격은 실제 화면에서 읽은 값입니다.",
+   "date": "2026-11-23T08:13:10",
+   "categories": [
+    19,
+    2,
+    20
+   ]
+  },
+  {
    "id": 2580,
    "site": "wontheland",
    "title": "PASS 앱 설치, 혼자서도 끝까지 하는 방법",
@@ -872,6 +885,17 @@
    "date": "2026-11-02T14:50:27",
    "categories": [
     2006
+   ]
+  },
+  {
+   "id": 3430,
+   "site": "wontheland",
+   "title": "갤럭시 폴더폰 카톡 설치 방법, 설치와 연동 실전 순서",
+   "url": "https://wontheland.com/galaxy-folder-phone-kakaotalk-install/",
+   "excerpt": "오랜만에 폰을 바꿨거나 카톡이 끊길까 봐 걱정되는 부모님을 위해, 갤럭시 폴더폰 카톡 설치와 계정 연동 절차를 3단계로 알기 쉽게 정리했습니다. 흔한 실수와 복구법까지 확인해보세요.",
+   "date": "2026-11-03T12:58:37",
+   "categories": [
+    2002
    ]
   }
  ]
