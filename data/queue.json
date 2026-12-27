@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-26T16:22:47+09:00",
+ "built_at": "2026-12-27T16:23:50+09:00",
  "items": [
   {
    "id": 53,
@@ -558,6 +558,19 @@
    ]
   },
   {
+   "id": 877,
+   "site": "pickdam",
+   "title": "탄소매트 퀸 톱3 비교 — 가격·배송·차이점",
+   "url": "https://pickdam.com/trend-carbon-mat-top3/",
+   "excerpt": "탄소매트 퀸 상위 세 제품을 가격·배송·쓰임으로 갈라 비교했습니다. 가격은 실제 화면에서 읽은 값입니다.",
+   "date": "2026-11-23T08:13:13",
+   "categories": [
+    19,
+    2,
+    20
+   ]
+  },
+  {
    "id": 2580,
    "site": "wontheland",
    "title": "PASS 앱 설치, 혼자서도 끝까지 하는 방법",
@@ -894,6 +907,17 @@
    "url": "https://wontheland.com/galaxy-folder-phone-kakaotalk-install/",
    "excerpt": "오랜만에 폰을 바꿨거나 카톡이 끊길까 봐 걱정되는 부모님을 위해, 갤럭시 폴더폰 카톡 설치와 계정 연동 절차를 3단계로 알기 쉽게 정리했습니다. 흔한 실수와 복구법까지 확인해보세요.",
    "date": "2026-11-03T12:58:37",
+   "categories": [
+    2002
+   ]
+  },
+  {
+   "id": 3442,
+   "site": "wontheland",
+   "title": "갤럭시 퀀텀 화면잠김 초기화 방법, 데이터 백업 여부부터 확인",
+   "url": "https://wontheland.com/galaxy-quantum-lock-reset-guide/",
+   "excerpt": "갤럭시 퀀텀 화면잠김 초기화방법을 찾아 헤매고 계신가요? 서비스센터 방문 없이 집에서 데이터 손실을 최소화하며 잠금을 해제하는 구체적인 3단계 절차와 흔히 겪는 실패 복구법을 2026년 기준 공식 안내에 맞춰 정리했습니다.",
+   "date": "2026-11-04T12:02:19",
    "categories": [
     2002
    ]
