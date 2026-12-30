@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-29T17:26:29+09:00",
+ "built_at": "2026-12-30T17:00:45+09:00",
  "items": [
   {
    "id": 53,
@@ -609,6 +609,19 @@
    ]
   },
   {
+   "id": 923,
+   "site": "pickdam",
+   "title": "도마 가위, 지금 얼마에 살 수 있나 (가격·배송 정리)",
+   "url": "https://pickdam.com/trend-cutting-board-scissors/",
+   "excerpt": "도마 가위의 현재 가격과 배송, 그리고 비슷한 제품과의 차이를 실제 화면에서 읽은 값으로 정리했습니다.",
+   "date": "2026-11-23T12:35:05",
+   "categories": [
+    19,
+    2,
+    20
+   ]
+  },
+  {
    "id": 2580,
    "site": "wontheland",
    "title": "PASS 앱 설치, 혼자서도 끝까지 하는 방법",
@@ -958,6 +971,17 @@
    "date": "2026-11-04T12:02:19",
    "categories": [
     2083
+   ]
+  },
+  {
+   "id": 3456,
+   "site": "wontheland",
+   "title": "아이폰 15 데이터 안됨 증상, 무작정 통신사 전화부터 하면 안 되는 이유",
+   "url": "https://wontheland.com/iphone-15-data-error-senior-guide/",
+   "excerpt": "아이폰 15 데이터 안됨 증상 발생 시 시니어 부모님이 꼭 확인해야 할 3가지 해결 방법을 안내합니다. 자녀가 원격으로 돕는 실전 순서를 확인하세요. 2026년 기준.",
+   "date": "2026-11-05T12:36:00",
+   "categories": [
+    2005
    ]
   }
  ]
