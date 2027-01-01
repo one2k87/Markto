@@ -190,11 +190,12 @@
   "https://pickdam.com/drum-washer-19kg-installation-guide/",
   "https://pickdam.com/bidet-valve-spec-guide/",
   "https://pickdam.com/wireless-motion-sensor-light-compare/",
-  "https://pickdam.com/mini-dryer-heatpump-cost-saving/"
+  "https://pickdam.com/mini-dryer-heatpump-cost-saving/",
+  "https://pickdam.com/all-in-one-kitchen-scissors-cleaning-standard/"
  ],
- "last_at": "2026-12-30T17:00:57+09:00",
+ "last_at": "2027-01-01T17:32:48+09:00",
  "last_run": {
-  "at": "2026-12-30T17:00:57+09:00",
+  "at": "2027-01-01T17:32:48+09:00",
   "results": [
    {
     "site": "pickdam",
@@ -215,43 +216,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-07T18:56:39+09:00",
-   "results": [
-    {
-     "site": "pickdam",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "pickdam",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "wontheland",
-     "ep": "https://searchadvisor.naver.com/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    },
-    {
-     "site": "wontheland",
-     "ep": "https://api.indexnow.org/indexnow",
-     "status": 200,
-     "n": 1,
-     "ok": true,
-     "body": ""
-    }
-   ]
-  },
   {
    "at": "2026-12-08T20:55:47+09:00",
    "results": [
@@ -554,6 +518,27 @@
   },
   {
    "at": "2026-12-30T17:00:57+09:00",
+   "results": [
+    {
+     "site": "pickdam",
+     "ep": "https://searchadvisor.naver.com/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    },
+    {
+     "site": "pickdam",
+     "ep": "https://api.indexnow.org/indexnow",
+     "status": 200,
+     "n": 1,
+     "ok": true,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T17:32:48+09:00",
    "results": [
     {
      "site": "pickdam",
